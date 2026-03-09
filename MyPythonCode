@@ -1,0 +1,53 @@
+import os
+import sys
+import time
+import math
+import random
+
+# Terminal setup
+WIDTH, HEIGHT = os.get_terminal_size()
+os.system('cls' if os.name == 'nt' else 'clear')
+
+def ultra_pro_animation():
+    chars = "0123456789ABCDEFHIJKLMNOPQRSTUVWXYZ"
+    columns = [0] * WIDTH
+    
+    try:
+        while True:
+            # 1. Matrix Rain Logic
+            output = ""
+            for i in range(WIDTH):
+                if columns[i] == 0:
+                    if random.random() > 0.98:
+                        columns[i] = random.randint(1, HEIGHT)
+                
+                if columns[i] > 0:
+                    char = random.choice(chars)
+                    # Green Color Code: \033[32m
+                    output += f"\033[32m{char}\033[0m"
+                    columns[i] -= 1
+                else:
+                    output += " "
+
+            # 2. Dynamic Text Overlay
+            center_msg = " SYSTEM OVERRIDE: SUCCESS "
+            if random.random() > 0.5:
+                # Cyan and Bold for the Pro feel
+                print(f"\033[1;36m{center_msg.center(WIDTH)}\033[0m")
+            
+            print(output)
+            
+            # Speed control
+            time.sleep(0.05)
+            
+            # Scrolling effect
+            if random.random() > 0.9:
+                print("\033[H", end="") # Cursor move to top
+
+    except KeyboardInterrupt:
+        os.system('cls' if os.name == 'nt' else 'clear')
+        print("\n\n" + " MISSION ACCOMPLISHED ".center(WIDTH, "="))
+        print(f"\nWelcome to the Elite, Sourabh Pratap!\n".center(WIDTH))
+
+if __name__ == "__main__":
+    ultra_pro_animation()
